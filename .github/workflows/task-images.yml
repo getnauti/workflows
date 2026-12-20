@@ -1,7 +1,7 @@
 name: Build Task Images
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
 
 permissions:
