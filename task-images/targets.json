@@ -1,0 +1,104 @@
+[
+  {
+    "os": "linux",
+    "arch": "x64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "linux",
+    "arch": "arm64",
+    "dockerfile_extension": "linux-arm64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "alpine",
+    "arch": "x64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49187023847"
+  },
+  {
+    "os": "alpine",
+    "arch": "arm64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "windows",
+    "arch": "x64",
+    "extra_args": "--build-arg ARCH=x86_64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "windows",
+    "arch": "arm64",
+    "extra_args": "--build-arg ARCH=aarch64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "darwin",
+    "arch": "x64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "darwin",
+    "arch": "arm64",
+    "node_version": "24.24.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "linux",
+    "arch": "x64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "linux",
+    "arch": "arm64",
+    "dockerfile_extension": "linux-arm64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "alpine",
+    "arch": "x64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49187023847"
+  },
+  {
+    "os": "alpine",
+    "arch": "arm64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "windows",
+    "arch": "x64",
+    "extra_args": "--build-arg ARCH=x86_64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "windows",
+    "arch": "arm64",
+    "extra_args": "--build-arg ARCH=aarch64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "darwin",
+    "arch": "x64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  },
+  {
+    "os": "darwin",
+    "arch": "arm64",
+    "node_version": "26.15.0",
+    "libnode_build": "build-49108351892"
+  }
+]
