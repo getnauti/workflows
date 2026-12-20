@@ -57,7 +57,6 @@ jobs:
           production_branch_name: master
           development_branch_name: beta
 
-
       - name: Login to Aliyun Registry
         uses: docker/login-action@v3
         with:
@@ -83,7 +82,7 @@ jobs:
           rm -rf /usr/local/.ghcup || true
           rm -rf /usr/share/swift || true
           mkdir source
-          curl -L -o node.tar.gz https://github.com/nodejs/node/archive/refs/tags/v${{ matrix.target.node_version }}.tar.gz
+          curl -fsSL -o node.tar.gz https://nodejs.org/dist/v${{ matrix.target.node_version }}/node-v${{ matrix.target.node_version }}.tar.gz
           tar zxf node.tar.gz --strip-components=1 -C ./source
           rm -rf node.tar.gz
 
