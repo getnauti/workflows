@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
-      targets: ${{ steps.setup.outputs.TARGETS }}
+      targets: ${{ steps.load.outputs.TARGETS }}
 
     steps:
       - name: Checkout code
