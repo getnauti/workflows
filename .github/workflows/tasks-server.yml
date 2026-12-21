@@ -34,8 +34,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          repository: getnauti/task-images
-          ref: 'master'
+          repository: getnauti/tasks-server
+          ref: ${{ inputs.target_ref }}
           token: ${{ secrets.ROOT_GH_PAT || github.token }}
           fetch-depth: 2
 
