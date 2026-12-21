@@ -72,6 +72,9 @@ jobs:
 
       - name: Create and push docker image
         uses: norantec/workflows/actions/build@main
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          RUNNER_SECRET: ${{ secrets.RUNNER_SECRET }}
         with:
           disable_push: ${{ github.ref_name != 'master' && github.ref_name != 'beta' }}
           image_name: app.getnauti.tasks-server-${{ matrix.target_platform.type }}-${{ matrix.target_version }}
