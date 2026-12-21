@@ -1,0 +1,84 @@
+name: Build Tasks Server Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+  repository-projects: write
+  id-token: write
+
+jobs:
+  default:
+    strategy:
+      matrix:
+        target_platform:
+          - { type: linux-x64 }
+          - { type: linux-arm64 }
+          - { type: alpine-x64 }
+          - { type: alpine-arm64 }
+          - { type: darwin-x64 }
+          - { type: darwin-arm64 }
+          - { type: windows-x64 }
+          - { type: windows-arm64 }
+        target_version: [24, 26]
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          repository: getnauti/task-images
+          ref: 'master'
+          token: ${{ secrets.ROOT_GH_PAT || github.token }}
+          fetch-depth: 2
+
+      - name: Initialize environment variables
+        uses: norantec/workflows/actions/init@main
+        with:
+          disable_check_version: true
+          disable_version_action: true
+          production_branch_name: master
+          development_branch_name: beta
+          current_ref_name: ${{ inputs.target_ref }}
+
+      - name: Prepare environment
+        run: |
+          echo TARGET_PLATFORM_TYPE=${{ matrix.target_platform.type }} >> $GITHUB_ENV
+          echo TARGET_NODE_VERSION=${{ matrix.target_version || '24' }} >> $GITHUB_ENV
+
+      - name: Cleanup
+        run: |
+          df -h
+          sudo rm -rf /usr/share/dotnet || true
+          sudo rm -rf /usr/local/lib/android || true
+          sudo rm -rf /usr/local/.ghcup || true
+          sudo rm -rf /usr/share/swift || true
+          rm -rf /usr/share/dotnet || true
+          rm -rf /usr/local/lib/android || true
+          rm -rf /usr/local/.ghcup || true
+          rm -rf /usr/share/swift || true
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Create and push docker image
+        uses: norantec/workflows/actions/build@main
+        with:
+          disable_push: ${{ github.ref_name != 'master' && github.ref_name != 'beta' }}
+          image_name: app.getnauti.tasks-server-${{ matrix.target_platform.type }}-${{ matrix.target_version }}
+          registry_namespace: ${{ secrets.ALIYUN_REGISTRY_NAMESPACE }}
+          registry: ${{ secrets.ALIYUN_REGISTRY_ID }}
+          username: ${{ secrets.ALIYUN_REGISTRY_USERNAME }}
+          password: ${{ secrets.ALIYUN_REGISTRY_PASSWORD }}
+          runtime: ${{ env.RUNTIME }}
+          version: default
+          subversion: ${{ github.run_number }}
+          build_env_keys: TARGET_PLATFORM_TYPE,TARGET_NODE_VERSION,JWT_SECRET,RUNNER_SECRET

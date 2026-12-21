@@ -48,7 +48,7 @@ jobs:
         with:
           repository: getnauti/task-images
           ref: 'master'
-          token: ${{ secrets.ROOT_GH_PAT }}
+          token: ${{ secrets.ROOT_GH_PAT || github.token }}
           fetch-depth: 2
 
       - name: Initialize environment variables
@@ -112,8 +112,6 @@ jobs:
           docker build \
             --file Dockerfile.${{ matrix.target.dockerfile_extension || matrix.target.os }} \
             ${{ matrix.target.extra_args || '' }} \
-            -t $IMAGE_NAME:${{ env.IMAGE_TAG }} \
             -t $IMAGE_NAME:${{ env.RUNTIME }} \
             .
-          docker push $IMAGE_NAME:${{ env.IMAGE_TAG }}
           docker push $IMAGE_NAME:${{ env.RUNTIME }}
