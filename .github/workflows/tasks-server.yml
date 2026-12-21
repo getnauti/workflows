@@ -44,6 +44,7 @@ jobs:
         with:
           disable_check_version: true
           disable_version_action: true
+          disable_fetching_env: true
           production_branch_name: master
           development_branch_name: beta
           current_ref_name: ${{ inputs.target_ref }}
