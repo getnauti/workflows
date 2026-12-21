@@ -91,6 +91,8 @@ jobs:
           rm -rf node.tar.gz
 
       - name: Download libnode Build Artifacts
+        env:
+          GH_TOKEN: ${{ secrets.ROOT_GH_PAT || secrets.GITHUB_TOKEN || github.token }}
         run: |
           gh release download \
             ${{ matrix.target.libnode_build }} \
