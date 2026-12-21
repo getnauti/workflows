@@ -83,3 +83,4 @@ jobs:
           version: default
           subversion: ${{ github.run_number }}
           build_env_keys: TARGET_PLATFORM_TYPE,TARGET_NODE_VERSION,JWT_SECRET,RUNNER_SECRET
+          disable_versioned_tag: true
